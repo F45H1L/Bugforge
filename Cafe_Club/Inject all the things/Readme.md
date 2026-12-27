@@ -197,31 +197,19 @@ The password field contained the Cafe Club flag:
 bug{9mUN5eYD2RQxdL798agrp1OIlFeiMmMr}
 ```
 The whole attack chain
-```
-Cafe Club
-    ↓
-/api/products
-    ↓
-sort parameter
-    ↓
-sort=id DESC works
-    ↓
-SQLmap
-    ↓
-Boolean-based blind SQL injection
-    ↓
-SQLite
-    ↓
---tables
-    ↓
-users table
-    ↓
--T users --dump
-    ↓
-admin account
-    ↓
-password field
-    ↓
-  FLAG
+```mermaid
+flowchart TD
+    A[Cafe Club] --> B["Find /api/products"]
+    B --> C["Test sort parameter"]
+    C --> D["sort=id DESC works"]
+    D --> E["sqlmap"]
+    E --> F["Boolean-based blind SQLi"]
+    F --> G["SQLite"]
+    G --> H["--tables"]
+    H --> I["users table"]
+    I --> J["-T users --dump"]
+    J --> K["admin account"]
+    K --> L["password field"]
+    L --> M["FLAG"]
 ```
 Key lesson: the vulnerable input wasn't the product ID. The useful injection point was the sort query parameter on /api/products.
