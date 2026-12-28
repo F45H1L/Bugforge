@@ -101,7 +101,6 @@ Confirmed
 
 After confirmation, the application provides a **Release** button.
 
-
 Clicking it generated:
 
 ```http
