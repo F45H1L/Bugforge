@@ -5,8 +5,6 @@
 - **Platform:** Bugforge
 - **Challenge:** Plus One
 - **Category:** Web Security
-- **Focus:** Broken Access Control, Improper Authorization, User-Controlled Input, Account Takeover
-- **Status:** Completed
 
 ## Objective
 
